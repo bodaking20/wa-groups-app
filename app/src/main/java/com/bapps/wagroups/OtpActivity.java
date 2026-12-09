@@ -116,7 +116,7 @@ public class OtpActivity extends AppCompatActivity {
             return;
         }
         if (entered.length() != 6) {
-            error.setText("اكتب الـ6 أرقام كلهم");
+            error.setText("اكتب الأرقام الستة كلها");
             error.setVisibility(TextView.VISIBLE);
             return;
         }

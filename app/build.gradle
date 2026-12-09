@@ -12,8 +12,8 @@ android {
         applicationId "com.bapps.wagroups"
         minSdk 23
         targetSdk 34
-        versionCode 1
-        versionName "1.0.0"
+        versionCode 2
+        versionName "1.1.0"
         resConfigs "ar", "en"
         buildConfigField "String", "CATALOG_URL", '"https://bodaking20.github.io/wa-groups-data/catalog.json"'
         // Phone verification service. Leave empty to run without SMS verification:
@@ -21,7 +21,13 @@ android {
         // "https://your-otp-service.example.com" to turn real OTP on (no UI change).
         buildConfigField "String", "OTP_BASE_URL", '""'
         buildConfigField "String", "ADMIN_WHATSAPP", '"201118973019"'
-        buildConfigField "String", "ADMOB_INTERSTITIAL_ID", '""'
+        // AdMob (real account ids). Both live here and nowhere else.
+        buildConfigField "String", "ADMOB_APP_ID", '"ca-app-pub-9418009071472415~8341265573"'
+        buildConfigField "String", "ADMOB_INTERSTITIAL_ID", '"ca-app-pub-9418009071472415/6218820069"'
+        // Remote update check: one Firestore document, read over REST with the public web key.
+        buildConfigField "String", "FIREBASE_API_KEY", '"AIzaSyAI1yOc1I3ml2Kc0_qy44utC2Iexv1ejZs"'
+        buildConfigField "String", "UPDATE_DOC_URL", '"https://firestore.googleapis.com/v1/projects/b-apps-679ba/databases/(default)/documents/apps/wa-groups-directory"'
+        manifestPlaceholders = [admobAppId: "ca-app-pub-9418009071472415~8341265573"]
         buildConfigField "String", "SUPPORT_URL", '"https://bodaking20.github.io/wa-groups-data/support.html"'
     }
 
@@ -45,8 +51,9 @@ android {
 
     buildTypes {
         release {
-            minifyEnabled true
-            shrinkResources true
+            // R8 is slow on a 1-core box; pass -PskipMinify for a quick signed build.
+            minifyEnabled !project.hasProperty('skipMinify')
+            shrinkResources !project.hasProperty('skipMinify')
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
             if (keystoreProps.containsKey("storeFile")) signingConfig signingConfigs.release
         }
@@ -63,4 +70,5 @@ dependencies {
     implementation 'com.google.android.material:material:1.11.0'
     implementation 'androidx.recyclerview:recyclerview:1.3.2'
     implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+    implementation 'com.google.android.gms:play-services-ads:23.1.0'
 }

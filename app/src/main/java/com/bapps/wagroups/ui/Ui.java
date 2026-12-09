@@ -44,8 +44,8 @@ public class Ui {
         if (epochSeconds <= 0) return "—";
         long diff = System.currentTimeMillis() / 1000L - epochSeconds;
         if (diff < 0) diff = 0;
-        if (diff < 3600) return "قبل " + Math.max(1, diff / 60) + " د";
-        if (diff < 86400) return "قبل " + (diff / 3600) + " س";
+        if (diff < 3600) return "قبل " + Math.max(1, diff / 60) + "د";
+        if (diff < 86400) return "قبل " + (diff / 3600) + "س";
         long d = diff / 86400;
         if (d == 1) return "امبارح";
         if (d < 30) return "قبل " + d + " يوم";

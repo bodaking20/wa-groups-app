@@ -77,9 +77,57 @@ public class MainActivity extends AppCompatActivity {
         });
 
         buildChips();
-        repo.addListener(this::render);
+        repo.addListener(onCatalog);
         render();
         repo.refreshAsync();
+        checkForUpdate();
+        askNotificationPermission();
+    }
+
+    private final Runnable onCatalog = new Runnable() {
+        @Override
+        public void run() {
+            render();
+            onCatalogChanged();
+        }
+    };
+
+    private void checkForUpdate() {
+        com.bapps.wagroups.data.UpdateChecker.check(this, info -> {
+            if (info == null || info.versionCode <= BuildConfig.VERSION_CODE) return;
+            Intent i = new Intent(this, UpdateActivity.class);
+            i.putExtra(UpdateActivity.EXTRA_VERSION, info.versionName);
+            i.putExtra(UpdateActivity.EXTRA_URL, info.updateUrl);
+            i.putExtra(UpdateActivity.EXTRA_FORCED, BuildConfig.VERSION_CODE < info.minVersionCode);
+            startActivity(i);
+        });
+    }
+
+    private void askNotificationPermission() {
+        if (android.os.Build.VERSION.SDK_INT < 33) return;
+        if (repo.prefs().askedNotif()) return;
+        repo.prefs().setAskedNotif();
+        try {
+            requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 11);
+        } catch (Exception ignored) { }
+    }
+
+    /** First run seeds silently; later catalog updates raise one local notification. */
+    private void onCatalogChanged() {
+        if (catalog == null || catalog.groups.isEmpty()) return;
+        String known = repo.prefs().knownCodes();
+        List<Group> fresh = new ArrayList<>();
+        StringBuilder all = new StringBuilder();
+        for (Group g : catalog.groups) {
+            all.append(g.code).append(',');
+            if (!known.isEmpty() && !known.contains(g.code)) fresh.add(g);
+        }
+        repo.prefs().setKnownCodes(all.toString());
+        if (known.isEmpty() || fresh.isEmpty() || !repo.prefs().notifEnabled()) return;
+        if (android.os.Build.VERSION.SDK_INT >= 33
+                && checkSelfPermission("android.permission.POST_NOTIFICATIONS")
+                != android.content.pm.PackageManager.PERMISSION_GRANTED) return;
+        Notifier.postNewGroups(this, fresh.size(), fresh.get(0).name);
     }
 
     @Override
@@ -91,7 +139,7 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onDestroy() {
         super.onDestroy();
-        repo.removeListener(this::render);
+        repo.removeListener(onCatalog);
     }
 
     private void buildChips() {

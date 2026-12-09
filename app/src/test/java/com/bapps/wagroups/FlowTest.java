@@ -173,4 +173,18 @@ public class FlowTest {
         assertEquals(Intent.ACTION_VIEW, next.getAction());
         assertEquals(Uri.parse("https://chat.whatsapp.com/AbCdEfGhJkLmNoPqRsTuVw"), next.getData());
     }
+
+    @Test
+    public void adGateOpensTheLinkWhenNoAdIsReady() {
+        Intent i = new Intent(app, AdGateActivity.class)
+                .putExtra("url", "https://chat.whatsapp.com/QqWwEeRrTtYyUuIiOoPpAa");
+        ActivityController<AdGateActivity> c = Robolectric.buildActivity(AdGateActivity.class, i).setup();
+        AdGateActivity a = c.get();
+        // No ad can load here, so the gate must give up after its wait and open the group.
+        org.robolectric.shadows.ShadowLooper.idleMainLooper(5, java.util.concurrent.TimeUnit.SECONDS);
+        Intent next = shadowOf(a).getNextStartedActivity();
+        assertNotNull("gate never opened the link when no ad was ready", next);
+        assertEquals(Intent.ACTION_VIEW, next.getAction());
+        assertEquals(Uri.parse("https://chat.whatsapp.com/QqWwEeRrTtYyUuIiOoPpAa"), next.getData());
+    }
 }

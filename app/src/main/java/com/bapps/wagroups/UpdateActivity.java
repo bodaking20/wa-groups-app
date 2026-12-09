@@ -30,7 +30,7 @@ public class UpdateActivity extends AppCompatActivity {
 
         TextView title = findViewById(R.id.title);
         TextView body = findViewById(R.id.body);
-        MaterialButton later = findViewById(R.id.btnLater);
+        TextView later = findViewById(R.id.btnLater);
 
         title.setText(forced ? "التحديث مطلوب" : "فيه نسخة جديدة");
         body.setText(forced

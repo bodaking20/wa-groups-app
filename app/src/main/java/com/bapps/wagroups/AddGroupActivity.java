@@ -45,6 +45,15 @@ public class AddGroupActivity extends AppCompatActivity {
 
         findViewById(R.id.btnBack).setOnClickListener(v -> finish());
 
+        // Never bounce the user back to a login screen: if there is no number yet the
+        // form still works, and this banner is the only way to add one.
+        final TextView accountNote = findViewById(R.id.accountNote);
+        if (CatalogRepo.get(this).prefs().phone().isEmpty()) {
+            accountNote.setVisibility(TextView.VISIBLE);
+            accountNote.setOnClickListener(v ->
+                    startActivity(new Intent(this, PhoneActivity.class)));
+        }
+
         buildChips();
 
         link.addTextChangedListener(new android.text.TextWatcher() {
@@ -63,19 +72,32 @@ public class AddGroupActivity extends AppCompatActivity {
         findViewById(R.id.btnSubmit).setOnClickListener(v -> submit());
     }
 
+    /** Three chips per row, equal width: all six sections stay readable on any screen. */
     private void buildChips() {
-        LinearLayout row = findViewById(R.id.cats);
-        row.removeAllViews();
+        LinearLayout container = findViewById(R.id.cats);
+        container.removeAllViews();
         String[] keys = {"clothes", "wholesale", "jobs", "education", "sports", "other"};
-        for (String key : keys) {
+        LinearLayout row = null;
+        for (int i = 0; i < keys.length; i++) {
+            final String key = keys[i];
+            if (i % 3 == 0) {
+                row = new LinearLayout(this);
+                row.setOrientation(LinearLayout.HORIZONTAL);
+                LinearLayout.LayoutParams rp = new LinearLayout.LayoutParams(
+                        LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+                if (i > 0) rp.topMargin = Ui.dp(this, 8);
+                row.setLayoutParams(rp);
+                container.addView(row);
+            }
             TextView t = new TextView(this);
             t.setText(Catalog.label(key));
             t.setTextSize(12f);
             t.setGravity(Gravity.CENTER);
-            t.setPadding(Ui.dp(this, 12), Ui.dp(this, 9), Ui.dp(this, 12), Ui.dp(this, 9));
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-            lp.setMarginEnd(Ui.dp(this, 6));
+            t.setPadding(Ui.dp(this, 4), Ui.dp(this, 10), Ui.dp(this, 4), Ui.dp(this, 10));
+            t.setSingleLine(true);
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0,
+                    LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
+            if (i % 3 != 2) lp.setMarginEnd(Ui.dp(this, 6));
             t.setLayoutParams(lp);
             t.setOnClickListener(v -> { cat = key; paintChips(); });
             chips.add(t);

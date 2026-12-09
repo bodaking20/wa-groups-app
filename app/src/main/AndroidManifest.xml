@@ -3,6 +3,7 @@
 
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <queries>
         <package android:name="com.whatsapp" />
@@ -23,6 +24,14 @@
         android:theme="@style/Theme.WAGroups"
         android:usesCleartextTraffic="false">
 
+        <meta-data
+            android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="${admobAppId}" />
+
+        <meta-data
+            android:name="com.google.android.gms.ads.flag.OPTIMIZE_INITIALIZATION"
+            android:value="true" />
+
         <activity android:name=".SplashActivity" android:exported="true" android:theme="@style/Theme.WAGroups.Splash">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -36,5 +45,6 @@
         <activity android:name=".OtpActivity" android:exported="false" />
         <activity android:name=".ProfileActivity" android:exported="false" />
         <activity android:name=".AdGateActivity" android:exported="false" android:theme="@style/Theme.WAGroups.Fullscreen" />
+        <activity android:name=".UpdateActivity" android:exported="false" android:theme="@style/Theme.WAGroups.Fullscreen" />
     </application>
 </manifest>

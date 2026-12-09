@@ -67,15 +67,17 @@
                     android:id="@+id/cat"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:ellipsize="end"
                     android:fontFamily="@font/tajawal_medium"
+                    android:maxLines="1"
                     android:textColor="@color/brand"
                     android:textSize="12sp" />
 
                 <View
                     android:layout_width="3dp"
                     android:layout_height="3dp"
-                    android:layout_marginStart="6dp"
-                    android:layout_marginEnd="6dp"
+                    android:layout_marginStart="4dp"
+                    android:layout_marginEnd="4dp"
                     android:background="@drawable/bg_dot" />
 
                 <ImageView
@@ -90,8 +92,9 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="3dp"
                     android:fontFamily="@font/tajawal_regular"
+                    android:maxLines="1"
                     android:textColor="@color/ink_faint"
-                    android:textSize="12sp" />
+                    android:textSize="11sp" />
             </LinearLayout>
         </LinearLayout>
 

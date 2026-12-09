@@ -20,4 +20,11 @@ public class Prefs {
     public void setCache(String v) { sp.edit().putString("catalog", v).apply(); }
     public String mySubmissions() { return sp.getString("my_subs", "[]"); }
     public void setMySubmissions(String v) { sp.edit().putString("my_subs", v).apply(); }
+    public long lastAdShown() { return sp.getLong("last_ad", 0L); }
+    public void setLastAdShown(long v) { sp.edit().putLong("last_ad", v).apply(); }
+    public String knownCodes() { return sp.getString("known", ""); }
+    public void setKnownCodes(String v) { sp.edit().putString("known", v).apply(); }
+    public boolean notifEnabled() { return sp.getBoolean("notif", true); }
+    public boolean askedNotif() { return sp.getBoolean("asked_notif", false); }
+    public void setAskedNotif() { sp.edit().putBoolean("asked_notif", true).apply(); }
 }

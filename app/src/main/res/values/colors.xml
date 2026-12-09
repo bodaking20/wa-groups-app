@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="brand">#0E7A5F</color>
+    <color name="brand_dark">#0A5744</color>
+    <color name="brand_light">#17A97F</color>
+    <color name="accent">#25D366</color>
+    <color name="bg">#F6F9F8</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="ink">#0F1E1A</color>
+    <color name="ink_soft">#5A6B66</color>
+    <color name="ink_faint">#93A29D</color>
+    <color name="line">#E6EDEA</color>
+    <color name="warn">#C2410C</color>
+    <color name="ok">#12805C</color>
+    <color name="white">#FFFFFF</color>
+    <color name="black_10">#1A000000</color>
+    <color name="black_40">#66000000</color>
+    <color name="cat_clothes_1">#F25C78</color>
+    <color name="cat_clothes_2">#F59E7A</color>
+    <color name="cat_wholesale_1">#2F6BFF</color>
+    <color name="cat_wholesale_2">#57C4FF</color>
+    <color name="cat_jobs_1">#0E7A5F</color>
+    <color name="cat_jobs_2">#4ED08A</color>
+    <color name="cat_education_1">#7C4DFF</color>
+    <color name="cat_education_2">#B98CFF</color>
+    <color name="cat_sports_1">#E8A33D</color>
+    <color name="cat_sports_2">#F7CE68</color>
+    <color name="cat_other_1">#5A6B66</color>
+    <color name="cat_other_2">#9AA8A4</color>
+</resources>

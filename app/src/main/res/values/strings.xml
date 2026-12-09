@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">دليل جروبات واتساب</string>
-    <string name="tagline">جروبات متأكد منها… كل يوم</string>
-    <string name="search_hint">دوّر على جروب… ملابس، جملة، وظائف</string>
+    <string name="tagline">جروبات متحقق منها… كل يوم</string>
+    <string name="search_hint">دوّر على جروب أو قسم…</string>
     <string name="all">الكل</string>
     <string name="cat_clothes">ملابس وأزياء</string>
     <string name="cat_wholesale">جملة وبراندات</string>
@@ -11,7 +11,7 @@
     <string name="cat_sports">رياضة</string>
     <string name="cat_other">أقسام تانية</string>
     <string name="join_group">دخول الجروب</string>
-    <string name="verified_today">متأكد منه</string>
+    <string name="verified_today">متحقق منه</string>
     <string name="empty_title">مفيش جروبات هنا لسه</string>
     <string name="empty_body">جرّب قسم تاني أو ابعتلنا جروب تعرفه.</string>
     <string name="add_group">ضيف جروب</string>

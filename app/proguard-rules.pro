@@ -1,0 +1,2 @@
+-keep class com.bapps.wagroups.data.** { *; }
+-keepattributes SourceFile,LineNumberTable

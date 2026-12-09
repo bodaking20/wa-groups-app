@@ -22,7 +22,7 @@ public class Notifier {
         if (nm.getNotificationChannel(CHANNEL_ID) == null) {
             NotificationChannel ch = new NotificationChannel(CHANNEL_ID, "جروبات جديدة",
                     NotificationManager.IMPORTANCE_DEFAULT);
-            ch.setDescription("إشعار لما ينزل جروب جديد في القسم اللي متابعه");
+            ch.setDescription("إشعار لما ينزل جروب جديد في القسم اللي بتتابعه");
             nm.createNotificationChannel(ch);
         }
     }

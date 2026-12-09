@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">دليل جروبات واتساب</string>
+    <string name="tagline">جروبات متأكد منها… كل يوم</string>
+    <string name="search_hint">دوّر على جروب… ملابس، جملة، وظائف</string>
+    <string name="all">الكل</string>
+    <string name="cat_clothes">ملابس وأزياء</string>
+    <string name="cat_wholesale">جملة وبراندات</string>
+    <string name="cat_jobs">وظائف وشغل</string>
+    <string name="cat_education">تعليم وكورسات</string>
+    <string name="cat_sports">رياضة</string>
+    <string name="cat_other">أقسام تانية</string>
+    <string name="join_group">دخول الجروب</string>
+    <string name="verified_today">متأكد منه</string>
+    <string name="empty_title">مفيش جروبات هنا لسه</string>
+    <string name="empty_body">جرّب قسم تاني أو ابعتلنا جروب تعرفه.</string>
+    <string name="add_group">ضيف جروب</string>
+    <string name="home">الرئيسية</string>
+    <string name="profile">حسابي</string>
+    <string name="login_title">سجّل برقمك</string>
+    <string name="login_body">رقمك بيستخدم إننا نتأكد إنك شخص حقيقي، وبس. مش بنبيعه ولا بنستخدمه في أي رسائل تسويقية.</string>
+    <string name="phone_hint">1xxxxxxxxx</string>
+    <string name="send_code">ابعتلي كود التحقق</string>
+    <string name="otp_title">اكتب كود التحقق</string>
+    <string name="verify">تأكيد</string>
+    <string name="resend">إعادة إرسال</string>
+    <string name="continue_btn">متابعة</string>
+    <string name="skip">تخطي</string>
+</resources>

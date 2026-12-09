@@ -131,6 +131,19 @@
                 android:text="@string/send_code" />
 
             <TextView
+                android:id="@+id/btnSkipCode"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:fontFamily="@font/tajawal_medium"
+                android:gravity="center"
+                android:padding="8dp"
+                android:text="كمّل برقمي من غير كود التحقق"
+                android:textColor="@color/brand"
+                android:textSize="13sp"
+                android:visibility="gone" />
+
+            <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"

@@ -172,7 +172,7 @@ public class MainActivity extends AppCompatActivity {
         List<Group> shown = catalog.filter(currentCat, query);
         adapter.submit(shown, true);
         empty.setVisibility(shown.isEmpty() ? View.VISIBLE : View.GONE);
-        statTotal.setText(catalog.groups.size() + " جروب متأكد منه");
+        statTotal.setText(catalog.groups.size() + " جروب متحقق منه");
         long sync = repo.prefs().lastSync();
         statSync.setText(sync > 0 ? "آخر تحديث " + Ui.ago(sync / 1000L) : "بيتم التحديث…");
         String phone = repo.prefs().phone();

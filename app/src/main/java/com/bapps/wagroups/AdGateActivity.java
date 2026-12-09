@@ -5,6 +5,7 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.util.Log;
 import android.view.View;
 import android.widget.TextView;
 
@@ -34,6 +35,7 @@ import com.google.android.material.button.MaterialButton;
  */
 public class AdGateActivity extends AppCompatActivity {
 
+    private static final String TAG = "AdGate";
     private static final long MIN_GAP_MS = 60_000L;
     private static final long LOAD_TIMEOUT_MS = 1600L;
 
@@ -59,7 +61,10 @@ public class AdGateActivity extends AppCompatActivity {
 
         CatalogRepo repo = CatalogRepo.get(this);
         long since = System.currentTimeMillis() - repo.prefs().lastAdShown();
+        Log.i(TAG, "gate opened: url=" + url + " unit=" + BuildConfig.ADMOB_INTERSTITIAL_ID
+                + " sinceLastAdMs=" + since);
         if (since < MIN_GAP_MS) {
+            Log.i(TAG, "no request: an ad was shown " + since + "ms ago (min gap " + MIN_GAP_MS + "ms)");
             open();
             return;
         }
@@ -69,16 +74,22 @@ public class AdGateActivity extends AppCompatActivity {
         // Safety net: never let the ad hold the user hostage.
         handler.postDelayed(this::openIfNoAd, LOAD_TIMEOUT_MS);
 
-        MobileAds.initialize(this, initializationStatus -> loadInterstitial());
+        // The request goes out immediately: the SDK queues it until initialization
+        // finishes, so an init callback that never arrives cannot swallow it.
+        MobileAds.initialize(this, initializationStatus ->
+                Log.i(TAG, "MobileAds initialized, status=" + initializationStatus.getAdapterStatusMap()));
+        loadInterstitial();
     }
 
     private void loadInterstitial() {
         if (opened) return;
+        Log.i(TAG, "requesting interstitial for unit " + BuildConfig.ADMOB_INTERSTITIAL_ID);
         InterstitialAd.load(this, BuildConfig.ADMOB_INTERSTITIAL_ID,
                 new AdRequest.Builder().build(),
                 new InterstitialAdLoadCallback() {
                     @Override
                     public void onAdLoaded(@NonNull InterstitialAd interstitialAd) {
+                        Log.i(TAG, "onAdLoaded");
                         ad = interstitialAd;
                         if (opened) return;
                         showInterstitial();
@@ -86,6 +97,11 @@ public class AdGateActivity extends AppCompatActivity {
 
                     @Override
                     public void onAdFailedToLoad(@NonNull LoadAdError loadAdError) {
+                        Log.w(TAG, "onAdFailedToLoad code=" + loadAdError.getCode()
+                                + " (" + codeName(loadAdError.getCode()) + ")"
+                                + " domain=" + loadAdError.getDomain()
+                                + " message=" + loadAdError.getMessage()
+                                + " -> opening the group without an ad");
                         ad = null;
                         openIfNoAd();
                     }
@@ -97,21 +113,26 @@ public class AdGateActivity extends AppCompatActivity {
             openIfNoAd();
             return;
         }
+        Log.i(TAG, "showing interstitial");
         handler.removeCallbacksAndMessages(null);
         ad.setFullScreenContentCallback(new FullScreenContentCallback() {
             @Override
             public void onAdShowedFullScreenContent() {
+                Log.i(TAG, "onAdShowedFullScreenContent");
                 adShowing = true;
                 CatalogRepo.get(AdGateActivity.this).prefs().setLastAdShown(System.currentTimeMillis());
             }
 
             @Override
             public void onAdDismissedFullScreenContent() {
+                Log.i(TAG, "onAdDismissedFullScreenContent");
                 open();
             }
 
             @Override
             public void onAdFailedToShowFullScreenContent(@NonNull AdError adError) {
+                Log.w(TAG, "onAdFailedToShowFullScreenContent code=" + adError.getCode()
+                        + " (" + codeName(adError.getCode()) + ") -> opening the group");
                 open();
             }
         });
@@ -119,12 +140,26 @@ public class AdGateActivity extends AppCompatActivity {
     }
 
     private void openIfNoAd() {
-        if (!adShowing) open();
+        if (adShowing) return;
+        Log.w(TAG, "no ad ready within " + LOAD_TIMEOUT_MS + "ms -> opening the group");
+        open();
+    }
+
+    /** AdMob error codes, spelled out so a device logcat answers "why no ad". */
+    private static String codeName(int code) {
+        switch (code) {
+            case AdRequest.ERROR_CODE_INTERNAL_ERROR: return "INTERNAL_ERROR";
+            case AdRequest.ERROR_CODE_INVALID_REQUEST: return "INVALID_REQUEST";
+            case AdRequest.ERROR_CODE_NETWORK_ERROR: return "NETWORK_ERROR";
+            case AdRequest.ERROR_CODE_NO_FILL: return "NO_FILL";
+            default: return "UNKNOWN";
+        }
     }
 
     private void open() {
         if (opened) return;
         opened = true;
+        Log.i(TAG, "opening group link " + url);
         handler.removeCallbacksAndMessages(null);
         try {
             Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse(url));

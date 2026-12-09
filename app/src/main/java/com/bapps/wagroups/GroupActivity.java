@@ -50,6 +50,7 @@ public class GroupActivity extends AppCompatActivity {
         ((MaterialButton) findViewById(R.id.btnShare)).setOnClickListener(v -> share());
         ((MaterialButton) findViewById(R.id.btnReport)).setOnClickListener(v -> report());
         ((MaterialButton) findViewById(R.id.btnJoin)).setOnClickListener(v -> {
+            android.util.Log.i("AdGate", "join click -> AdGateActivity code=" + group.code);
             Intent i = new Intent(this, AdGateActivity.class);
             i.putExtra("url", group.url());
             startActivity(i);
